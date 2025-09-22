@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MVP Solution - Criação de Sites, Identidade Visual e MVP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --dark-blue-1: #1E4359;
+            --dark-blue-2: #1E4959;
+            --green: #54BF64;
+            --light-blue: #49A6B7;
+            --light: #F2F2F2;
+            --dark-text: #333333;
+            --transition: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header estilizado */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--dark-blue-1);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        .logo-img {
+            height: 40px;
+            margin-right: 10px;
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-img {
+            transform: scale(1.05);
+        }
+
+        /* Navegação para desktop */
+        .desktop-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .desktop-nav ul li a {
+            color: var(--dark-blue-1);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+            font-size: 16px;
+        }
+
+        .desktop-nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--green);
+            transition: var(--transition);
+        }
+
+        .desktop-nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .desktop-nav ul li a:hover {
+            color: var(--green);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            color: var(--dark-blue-1);
+            line-height: 1.2;
+            font-weight: 700;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--dark-blue-2);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: var(--green);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.7s;
+        }
+
+        .btn:hover {
+            background: var(--dark-blue-1);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45%;
+            opacity: 0;
+            animation: fadeInRight 1.2s ease forwards 0.9s;
+        }
+
+        /* Serviços */
+        .services {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-blue-1);
+            margin-bottom: 15px;
+            font-weight: 700;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .section-title.visible h2 {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title p {
+            color: var(--dark-blue-2);
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease 0.2s;
+        }
+
+        .section-title.visible p {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--light);
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .service-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card i {
+            font-size: 48px;
+            color: var(--green);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover i {
+            transform: scale(1.1);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-blue-1);
+            transition: var(--transition);
+        }
+
+        .service-card:hover h3 {
+            color: var(--green);
+        }
+
+        .service-card p {
+            color: var(--dark-blue-2);
+            margin-bottom: 20px;
+        }
+
+        .service-features {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .service-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            color: var(--dark-blue-2);
+            transition: var(--transition);
+        }
+
+        .service-features li:hover {
+            transform: translateX(5px);
+        }
+
+        .service-features li i {
+            font-size: 16px;
+            color: var(--green);
+            margin-right: 10px;
+            margin-bottom: 0;
+        }
+
+        /* Processo de Trabalho */
+        .process {
+            padding: 100px 0;
+            background: var(--light);
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .process-step {
+            flex: 0 0 calc(25% - 30px);
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .process-step.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .process-step:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            transition: var(--transition);
+        }
+
+        .process-step:hover .step-number {
+            transform: scale(1.1);
+            background: var(--dark-blue-1);
+        }
+
+        .process-step h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark-blue-1);
+            transition: var(--transition);
+        }
+
+        .process-step:hover h4 {
+            color: var(--green);
+        }
+
+        .process-step p {
+            color: var(--dark-blue-2);
+        }
+
+        /* Identidade Visual */
+        .identity {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .identity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .identity-item {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 12px;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .identity-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .identity-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .identity-item i {
+            font-size: 40px;
+            color: var(--green);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .identity-item:hover i {
+            transform: scale(1.1);
+        }
+
+        .identity-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark-blue-1);
+            transition: var(--transition);
+        }
+
+        .identity-item:hover h4 {
+            color: var(--green);
+        }
+
+        .identity-item p {
+            color: var(--dark-blue-2);
+        }
+
+        /* CTA */
+        .cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--dark-blue-1) 0%, var(--dark-blue-2) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease;
+        }
+
+        .cta-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .btn-light {
+            background: transparent;
+            border: 2px solid white;
+        }
+
+        .btn-light:hover {
+            background: white;
+            color: var(--dark-blue-1);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Rodapé */
+        footer {
+            background: var(--dark-blue-1);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .footer-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--green);
+            transition: var(--transition);
+        }
+
+        .footer-section:hover h3::after {
+            width: 60px;
+        }
+
+        .footer-section p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .socials {
+            display: flex;
+            gap: 15px;
+        }
+
+        .socials a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .socials a:hover {
+            background: var(--green);
+            transform: translateY(-5px);
+        }
+
+        .links ul {
+            list-style: none;
+        }
+
+        .links ul li {
+            margin-bottom: 10px;
+        }
+
+        .links ul li a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            opacity: 0.8;
+        }
+
+        .links ul li a:hover {
+            opacity: 1;
+            color: var(--green);
+            padding-left: 5px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-info div {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .contact-info div:hover {
+            transform: translateX(5px);
+        }
+
+        .contact-info i {
+            color: var(--green);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateY(-50%) translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(-50%) translateX(0);
+            }
+        }
+
+        /* Media Queries para responsividade */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-image {
+                position: relative;
+                width: 80%;
+                margin: 40px auto 0;
+                transform: none;
+                top: auto;
+                right: auto;
+                animation: fadeInUp 1.2s ease forwards 0.9s;
+            }
+            
+            .hero {
+                text-align: center;
+                padding: 120px 0 60px;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+            }
+            
+            .process-step {
+                flex: 0 0 100%;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .desktop-nav {
+                display: none;
+            }
+            
+            .logo-img {
+                height: 35px;
+            }
+            
+            .logo {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+            }
+            
+            .cta h2 {
+                font-size: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo-img {
+                height: 30px;
+            }
+            
+            .logo {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header id="header">
+        <div class="container header-content">
+            <div class="logo">
+                <img src="logo.png" alt="MVP Solution" class="logo-img">
+                MVP <span>Solution</span>
+            </div>
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#services">Serviços</a></li>
+                    <li><a href="#process">Processo</a></li>
+                    <li><a href="#identity">Identidade Visual</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Transforme sua ideia em realidade digital</h1>
+                <p>Criamos sites, identidade visual e MVP básico para que sua ideia saia do papel e se torne um projeto concreto.</p>
+                <a href="https://wa.me/5571992934653?text=Olá! Gostaria de solicitar um orçamento para meu projeto." class="btn" target="_blank">Solicitar Orçamento</a>
+            </div>
+            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMxRTQzNTkiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM1NEJGNjQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI0YyRjJGMiIgcng9IjEyIiByeT0iMTIiLz48cGF0aCBkPSJNMzAwLDEwMCBRNDAwLDUwIDUwMCwxMDAgUTYwMCwxNTAgNzAwLDEwMCBRODAwLDUwIDkwMCwxMDAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI4IiBmaWxsPSJub25lIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMTAwIiByPSIyMCIgZmlsbD0iIzFEQTM1OSIvPjxjaXJjbGUgY3g9IjUwMCIgY3k9IjEwMCIgcj0iMjAiIGZpbGw9IiMxRTQ5NTkiLz48Y2lyY2xlIGN4PSI3MDAiIGN5PSIxMDAiIHI9IjIwIiBmaWxsPSIjNTRCRjY0Ii8+PGNpcmNsZSBjeD0iOTAwIiBjeT0iMTAwIiByPSIyMCIgZmlsbD0iIzQ5QTY3Ii8+PHRleHQgeD0iMzAwIiB5PSIyNTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzE1MzI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TVZQIFNvbHV0aW9uPC90ZXh0Pjx0ZXh0IHg9IjMwMCIgeT0iMjkwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMxNTMyNDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkRlc2Vudm9sdmltZW50byBlIGlub3Zhw6fDo288L3RleHQ+PC9zdmc+" alt="MVP Solution" class="hero-image">
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossos Serviços</h2>
+                <p>Soluções completas para dar vida ao seu projeto digital</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Criação de Sites</h3>
+                    <p>Desenvolvemos sites modernos, responsivos e otimizados para SEO, garantindo uma presença digital profissional.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Sites institucionais e landing pages</li>
+                        <li><i class="fas fa-check"></i> Design responsivo para todos os dispositivos</li>
+                        <li><i class="fas fa-check"></i> Otimização SEO para melhor posicionamento</li>
+                        <li><i class="fas fa-check"></i> Integração com redes sociais</li>
+                        <li><i class="fas fa-check"></i> Formulários de contato e captura de leads</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-palette"></i>
+                    <h3>Identidade Visual Completa</h3>
+                    <p>Criamos logomarcas e identidade visual que representam sua marca de forma profissional e memorável.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Criação de logomarca profissional</li>
+                        <li><i class="fas fa-check"></i> Manual de identidade visual</li>
+                        <li><i class="fas fa-check"></i> Paleta de cores e tipografia</li>
+                        <li><i class="fas fa-check"></i> Aplicação em diversos materiais</li>
+                        <li><i class="fas fa-check"></i> Versões para diferentes usos</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-rocket"></i>
+                    <h3>MVP Básico</h3>
+                    <p>Transformamos sua ideia em um produto mínimo viável para validação, sem complicações técnicas.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Desenvolvimento do conceito básico</li>
+                        <li><i class="fas fa-check"></i> Interface funcional e intuitiva</li>
+                        <li><i class="fas fa-check"></i> Código simples e compreensível</li>
+                        <li><i class="fas fa-check"></i> Apresentação para investidores</li>
+                        <li><i class="fas fa-check"></i> Base para evoluções futuras</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-th"></i>
+                    <h3>Posts para Instagram</h3>
+                    <p>Criamos postagens profissionais com identidade visual consistente para fortalecer sua marca.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Posts com identidade visual da marca</li>
+                        <li><i class="fas fa-check"></i> Conteúdo organizado e estratégico</li>
+                        <li><i class="fas fa-check"></i> Design alinhado com o público-alvo</li>
+                        <li><i class="fas fa-check"></i> Planejamento de conteúdo</li>
+                        <li><i class="fas fa-check"></i> Otimização para engajamento</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Processo de Trabalho -->
+    <section class="process" id="process">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nosso Processo</h2>
+                <p>Como trabalhamos para transformar sua ideia em realidade</p>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h4>Consulta Inicial</h4>
+                    <p>Entendemos sua ideia, objetivos e necessidades para propor a melhor solução.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h4>Planejamento</h4>
+                    <p>Desenvolvemos um plano detalhado com escopo, prazos e investimento.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h4>Desenvolvimento</h4>
+                    <p>Transformamos sua ideia em um produto funcional com acompanhamento contínuo.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h4>Entrega e Suporte</h4>
+                    <p>Entregamos o projeto finalizado e oferecemos suporte para evoluções futuras.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Identidade Visual -->
+    <section class="identity" id="identity">
+        <div class="container">
+            <div class="section-title">
+                <h2>Identidade Visual e Social Media</h2>
+                <p>Criamos a identidade visual completa da sua marca e postagens para redes sociais</p>
+            </div>
+            <div class="identity-grid">
+                <div class="identity-item">
+                    <i class="fas fa-palette"></i>
+                    <h4>Logomarca Profissional</h4>
+                    <p>Criação de logo única que representa sua marca de forma memorável e profissional.</p>
+                </div>
+                <div class="identity-item">
+                    <i class="fas fa-th"></i>
+                    <h4>Posts para Instagram</h4>
+                    <p>Posts profissionais com identidade visual consistente para fortalecer sua marca.</p>
+                </div>
+                <div class="identity-item">
+                    <i class="fas fa-search"></i>
+                    <h4>Otimização SEO</h4>
+                    <p>Seu site otimizado para aparecer nas primeiras posições do Google.</p>
+                </div>
+                <div class="identity-item">
+                    <i class="fas fa-code"></i>
+                    <h4>MVP Básico</h4>
+                    <p>Transforme sua ideia em código simples e apresentável para validar no mercado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contact">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Pronto para transformar sua ideia em realidade?</h2>
+                <p>Entre em contato conosco e vamos juntos construir o projeto que vai impulsionar seu negócio.</p>
+                <a href="https://wa.me/5571992934653?text=Olá! Gostaria de transformar minha ideia em realidade com a MVP Solution." class="btn btn-light" target="_blank">Fale Conosco</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sobre Nós</h3>
+                    <p>A MVP Solution é especializada em criação de sites, identidade visual e MVP básico. Transformamos ideias em projetos reais.</p>
+                    <div class="socials">
+                        <a href="https://www.instagram.com/mvpsolution.br/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <div class="links">
+                        <ul>
+                            <li><a href="#home">Início</a></li>
+                            <li><a href="#services">Serviços</a></li>
+                            <li><a href="#process">Processo</a></li>
+                            <li><a href="#identity">Identidade Visual</a></li>
+                            <li><a href="#contact">Contato</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <div class="contact-info">
+                        <div>
+                            <i class="fas fa-envelope"></i>
+                            <span>mvpsolutionbr@gmail.com</span>
+                        </div>
+                        <div>
+                            <i class="fas fa-phone"></i>
+                            <span>+55 (71) 99293-4653</span>
+                        </div>
+                        <div>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Salvador, Bahia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 MVP Solution. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animação de elementos ao scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.service-card, .process-step, .identity-item, .section-title, .cta-content, .footer-section');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Header scroll effect
+        function headerScroll() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+
+        // Inicializar eventos
+        window.addEventListener('scroll', () => {
+            animateOnScroll();
+            headerScroll();
+        });
+
+        // Inicializar animações na carga da página
+        window.addEventListener('load', () => {
+            animateOnScroll();
+            headerScroll();
+        });
+
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
